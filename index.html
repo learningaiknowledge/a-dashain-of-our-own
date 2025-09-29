@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Dashain of Our Own</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Romantic Neutrals (Cream, Deep Red, Gold, Charcoal) -->
+    <!-- Application Structure Plan: The application is designed as a vertical, scroll-driven storybook. This linear structure best preserves the narrative flow of the source text. Each "page" from the source is a full-height section, creating a paced, immersive reading experience. Interaction is introduced through subtle, scroll-triggered animations for text and visuals, making the story feel alive as the user progresses. A fixed top navigation allows users to jump to key moments ("chapters") of their story, enhancing usability without breaking the narrative format. This design was chosen to transform a static text into an elegant, interactive, and emotional digital keepsake. -->
+    <!-- Visualization & Content Choices: The source is purely narrative. Goal: Elicit emotion and create a romantic atmosphere. Method: Use elegant typography and abstract, CSS-created symbols (seedling, kites, tika, divine light) instead of literal images or complex charts. Interaction: Symbols and text blocks animate into view on scroll using the Intersection Observer API. Justification: This approach enhances the storytelling without distracting from the text. It creates a visually cohesive and dreamy experience appropriate for the content, focusing on mood and feeling over data representation. Library: Vanilla JS for interactions. NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            background-color: #FFF8F0; 
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .story-section {
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .story-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tika-symbol {
+            width: 50px;
+            height: 50px;
+            background-color: #C21E56; 
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            position: relative;
+            display: inline-block;
+        }
+        .tika-symbol::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .durga-blessing-vis {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,223,0,0.8) 0%, rgba(255,140,0,0.6) 40%, rgba(194,30,86,0.3) 70%, rgba(255,248,240,0) 100%);
+            animation: pulse 4s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(255, 140, 0, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 140, 0, 0); }
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <header class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-sm shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-semibold font-serif text-stone-700">A Dashain of Our Own</h1>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#beginning" class="hover:text-red-700 transition-colors">Beginning</a>
+                <a href="#journey" class="hover:text-red-700 transition-colors">Journey</a>
+                <a href="#climax" class="hover:text-red-700 transition-colors">Climax</a>
+                <a href="#poem" class="hover:text-red-700 transition-colors">Poem</a>
+                <a href="#blessing" class="hover:text-red-700 transition-colors">Blessing</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <section id="beginning" class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-2xl">
+                <p class="text-6xl mb-8">🌱</p>
+                <h2 class="text-4xl font-serif mb-4">Ghatasthapana</h2>
+                <p class="text-lg leading-relaxed text-stone-600">
+                    On the first day, Ghatasthapana, Sreejan and Samjhana planted a seed. It wasn't just a barley seed in a small clay pot, but a seed of hope for their future, a promise whispered between them. They nurtured it with water and dreams, watching it in the soft glow of a single butter lamp.
+                </p>
+            </div>
+        </section>
+
+        <section class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-2xl">
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    As days passed, a tender green shoot pushed through the soil. "It's like our love," Samjhana said softly, her fingers tracing the delicate blade. Sreejan smiled, his heart full. "Growing stronger every day, even in the quiet dark."
+                </p>
+            </div>
+        </section>
+
+        <section id="journey" class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-2xl">
+                <p class="text-6xl mb-8">🪁</p>
+                <h2 class="text-4xl font-serif mb-4">The Nine Nights</h2>
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    The nine nights of Navaratri unfolded like a vibrant sari. They flew kites that danced against the crisp autumn sky, their laughter carried on the wind. Each string they held was another memory woven into the story of them.
+                </p>
+            </div>
+        </section>
+
+        <section class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-2xl">
+                <p class="text-6xl text-yellow-500 mb-8">✨</p>
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    One evening, under a sky full of stars, they sat in silence. The distant sounds of temple bells echoed around them. In that quiet moment, they didn't need words. Their journey together was a melody their hearts knew by heart.
+                </p>
+            </div>
+        </section>
+
+        <section id="climax" class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-2xl">
+                <div class="tika-symbol mb-8"></div>
+                <h2 class="text-4xl font-serif mb-4">Vijaya Dashami</h2>
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    Then came the tenth day, Vijaya Dashami. The air was thick with the scent of marigolds and incense. Together, they mixed the vibrant red tika, a blend of rice, yoghurt, and vermillion – a symbol of victory, blessing, and their shared love.
+                </p>
+            </div>
+        </section>
+
+        <section class="story-section flex flex-col justify-center items-center text-center">
+             <div class="max-w-2xl">
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    Sreejan gently took a pinch of the tika. "For our victory over every obstacle," he whispered, placing it on her forehead. Samjhana's eyes shone as she did the same for him. "And for the blessing of having you." In that touch, a universe of love was exchanged.
+                </p>
+            </div>
+        </section>
+        
+        <section class="story-section flex flex-col justify-center items-center text-center">
+             <div class="max-w-2xl">
+                <p class="text-6xl mb-8">🍲</p>
+                <h2 class="text-4xl font-serif mb-4">A Feast for Two</h2>
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    Their celebration was a feast for two. They shared plates of sel roti and bowls of rich curry, but the sweetest dish was the joy reflected in each other's eyes. Every bite was a taste of their shared happiness.
+                </p>
+            </div>
+        </section>
+
+        <section class="story-section flex flex-col justify-center items-center text-center">
+             <div class="max-w-2xl">
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    Later, they found a tall bamboo swing. As they soared into the air, hand in hand, it felt as though they could touch the clouds. The world below faded away, leaving only the two of them, flying high on the wings of their love.
+                </p>
+            </div>
+        </section>
+        
+        <section class="story-section flex flex-col justify-center items-center text-center">
+             <div class="max-w-2xl">
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    As the festival lights began to dim across the valley, they returned to their little pot of jamara. The pale yellow shoots stood tall and proud. It was more than just barley grass; it was the first chapter of their forever.
+                </p>
+            </div>
+        </section>
+
+        <section class="story-section flex flex-col justify-center items-center text-center">
+             <div class="max-w-2xl">
+                 <p class="text-lg leading-relaxed text-stone-600">
+                    Under the soft gaze of the evening star, they made a wish. Not for riches or for fame, but for a lifetime of Dashains together. A lifetime of planting seeds of hope, of flying high on swings, of sharing blessings. A lifetime of their own special Dashain.
+                </p>
+            </div>
+        </section>
+
+        <section id="poem" class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-xl p-8 border-l-4 border-red-700 bg-red-50/50">
+                <h2 class="text-3xl font-serif mb-6 text-stone-800">To my Samjhana, my guiding star,</h2>
+                <div class="text-left space-y-4 text-lg text-stone-600 italic">
+                    <p>No matter how close or how far.</p>
+                    <p>Your courage, a fire, bright and bold,</p>
+                    <p>A story of strength, beautifully told.</p>
+                    <p>Your hands, though they work, never tire,</p>
+                    <p>You build up our world, my one desire.</p>
+                    <p>In your eyes, a beauty I see,</p>
+                    <p>That forever captivates me.</p>
+                    <p>So this is my heart, plain and true,</p>
+                    <p>Forever and always in love with you.</p>
+                </div>
+                <p class="text-right mt-8 font-semibold not-italic">- Sreejan Shrestha</p>
+            </div>
+        </section>
+        
+        <section id="blessing" class="story-section flex flex-col justify-center items-center text-center">
+            <div class="max-w-2xl">
+                <div class="durga-blessing-vis mx-auto mb-8"></div>
+                <h2 class="text-4xl font-serif mb-4">A Divine Blessing</h2>
+                <p class="text-lg leading-relaxed text-stone-600">
+                    May the divine Goddess Durga bless you, Samjhana, with unwavering courage to face every challenge, with vibrant health to enjoy every moment, and with boundless success in all that you do.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.story-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
